@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POO y módulos | python.dev</title>
+    <style>
+      *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}:root{--bg:#0a0e17;--card:#151d2e;--border:#1f2a3f;--primary:#3776ab;--accent:#ffd43b;--accent-2:#4ade80;--text:#e6edf7;--muted:#8b98ab;--mono:"Fira Code","Courier New",monospace;--font:"Segoe UI",system-ui,-apple-system,sans-serif}
+      html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.65;overflow-x:hidden}a{color:inherit;text-decoration:none}nav{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(10,14,23,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+      .nav-inner{max-width:1180px;height:68px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:1.3rem;font-weight:700}.logo .py{color:var(--primary)}.logo .dot{color:var(--accent)}.nav-links{display:flex;gap:24px;color:var(--muted)}.nav-links a:hover{color:var(--accent)}.back-link{color:var(--accent);font-weight:700}
+      .hero{max-width:1180px;margin:auto;padding:150px 24px 70px}.badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:6px 14px;border:1px solid rgba(74,222,128,.3);border-radius:30px;background:rgba(74,222,128,.1);color:var(--accent-2);font-size:.82rem;font-weight:700}.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-2)}
+      h1{max-width:900px;margin-bottom:18px;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.08;letter-spacing:-1.5px}h1 span{background:linear-gradient(90deg,var(--primary),var(--accent));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}.lead{max-width:720px;color:var(--muted);font-size:1.12rem}
+      main{max-width:1180px;margin:auto;padding:20px 24px 100px}.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.lesson{scroll-margin-top:90px;padding:28px;border:1px solid var(--border);border-radius:16px;background:var(--card)}.lesson-wide{grid-column:1/-1}.lesson-number{display:inline-block;margin-bottom:12px;color:var(--accent);font-family:var(--mono);font-size:.82rem}h2{margin-bottom:10px;font-size:1.45rem}.lesson p{margin-bottom:16px;color:var(--muted)}
+      pre{overflow-x:auto;margin:16px 0;padding:18px;border:1px solid var(--border);border-radius:12px;background:#0b1120;color:#dbe7f5;font:.9rem/1.7 var(--mono)}code{font-family:var(--mono)}.kw{color:#c792ea}.str{color:#a5d6a7}.num{color:#f0a55c}.comment{color:#6f8096}.tip{padding:14px 16px;border-left:3px solid var(--accent);border-radius:6px;background:rgba(255,212,59,.07)}
+      .exercise{margin-top:36px;padding:38px;border:1px solid rgba(55,118,171,.45);border-radius:20px;background:linear-gradient(145deg,rgba(55,118,171,.13),rgba(21,29,46,.94))}.exercise h2{color:var(--text);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1}.exercise-heading{max-width:620px;margin-bottom:28px}.exercise-heading p{margin-top:12px;color:var(--muted)}.contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.form-field{display:flex;flex-direction:column;gap:8px}.form-field.full{grid-column:1/-1}.form-field label{color:var(--text);font-size:.9rem;font-weight:700}.form-field label span{color:var(--accent)}.form-field input,.form-field textarea{width:100%;border:1px solid var(--border);border-radius:11px;background:#0d1423;color:var(--text);font:500 .96rem var(--font);outline:none;transition:.2s}.form-field input{height:50px;padding:0 15px}.form-field textarea{min-height:150px;padding:13px 15px;resize:vertical}.form-field input:focus,.form-field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,212,59,.08)}.form-field input::placeholder,.form-field textarea::placeholder{color:#68758a}.contact-footer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px}.contact-footer small{color:var(--muted)}.send-btn{min-width:170px;min-height:48px;padding:12px 20px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--accent),#f7b500);color:#10131a;cursor:pointer;font:800 .92rem var(--font);box-shadow:0 10px 24px rgba(255,212,59,.12)}.send-btn:hover{transform:translateY(-1px)}.form-status{grid-column:1/-1;display:none;padding:12px 14px;border:1px solid rgba(74,222,128,.25);border-radius:10px;background:rgba(74,222,128,.08);color:var(--accent-2)}.form-status.show{display:block}footer{padding:30px 20px;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:.9rem}footer span{color:var(--accent);font-family:var(--mono)}
+      @media(max-width:760px){.nav-links{display:none}.hero{padding-top:120px}.lesson-grid{grid-template-columns:1fr}.lesson-wide{grid-column:auto}.exercise{padding:24px}.contact-form{grid-template-columns:1fr}.form-field.full,.contact-footer,.form-status{grid-column:auto}.contact-footer{align-items:flex-start;flex-direction:column}.send-btn{width:100%}}
+    </style>
+  </head>
+  <body>
+    <nav><div class="nav-inner"><a class="logo" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4" fill="#3776ab"/><circle cx="16" cy="16" r="4" fill="#ffd43b"/></svg><span><span class="py">python</span><span class="dot">.dev</span></span></a><div class="nav-links"><a href="#clases">Clases</a><a href="#herencia">Herencia</a><a href="#archivos">Archivos</a><a href="#modulos">Módulos</a></div><a class="back-link" href="index.html">← Inicio</a></div></nav>
+    <header class="hero"><div class="badge">Fase 03 · POO y módulos</div><h1><span>POO</span> & Módulos</h1><p class="lead">Modela objetos, reutiliza comportamientos, trabaja con archivos y organiza tu proyecto en módulos y librerías.</p></header>
+    <main><div class="lesson-grid">
+      <article class="lesson" id="clases"><span class="lesson-number">01 / CLASES</span><h2>Clases y objetos</h2><p>Una clase define atributos y comportamientos. Cada objeto creado es una instancia con su propio estado.</p><pre><code><span class="kw">class</span> Usuario:
+    <span class="kw">def</span> __init__(self, nombre):
+        self.nombre = nombre
+
+    <span class="kw">def</span> presentar(self):
+        <span class="kw">return</span> <span class="str">f"Hola, soy {self.nombre}"</span>
+
+ana = Usuario(<span class="str">"Ana"</span>)</code></pre></article>
+      <article class="lesson" id="herencia"><span class="lesson-number">02 / HERENCIA</span><h2>Reutiliza una clase base</h2><p>Una subclase hereda atributos y métodos, y puede añadir o modificar comportamiento.</p><pre><code><span class="kw">class</span> Admin(Usuario):
+    <span class="kw">def</span> gestionar(self):
+        <span class="kw">return</span> <span class="str">"Panel abierto"</span>
+
+admin = Admin(<span class="str">"Luis"</span>)
+<span class="kw">print</span>(admin.presentar())</code></pre><div class="tip">Herencia significa relación “es un”. Un administrador es un usuario.</div></article>
+      <article class="lesson" id="archivos"><span class="lesson-number">03 / ARCHIVOS</span><h2>Lee y escribe archivos</h2><p>Usa <code>with open(...)</code> para cerrar los archivos automáticamente.</p><pre><code><span class="kw">with</span> <span class="kw">open</span>(<span class="str">"notas.txt"</span>, <span class="str">"w"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> archivo:
+    archivo.write(<span class="str">"Aprendiendo Python"</span>)
+
+<span class="kw">with</span> <span class="kw">open</span>(<span class="str">"notas.txt"</span>, <span class="str">"r"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> archivo:
+    <span class="kw">print</span>(archivo.read())</code></pre></article>
+      <article class="lesson" id="modulos"><span class="lesson-number">04 / MÓDULOS</span><h2>Importa librerías estándar</h2><p>Los módulos permiten repartir código y reutilizar herramientas incluidas en Python.</p><pre><code><span class="kw">import</span> math
+<span class="kw">from</span> datetime <span class="kw">import</span> date
+
+<span class="kw">print</span>(math.sqrt(<span class="num">81</span>))
+<span class="kw">print</span>(date.today())</code></pre><div class="tip">Ejemplos comunes: <code>json</code>, <code>math</code>, <code>datetime</code>, <code>pathlib</code> y <code>random</code>.</div></article>
+      <section class="exercise lesson-wide" id="contacto">
+        <div class="exercise-heading">
+          <span class="lesson-number">CONTACTO</span>
+          <h2>Hablemos.</h2>
+          <p>Completa el formulario y cuéntanos un poco más.</p>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-field">
+            <label for="nombre">Tu nombre <span>*</span></label>
+            <input id="nombre" name="nombre" type="text" placeholder="¿Cómo te llamas?" required>
+          </div>
+          <div class="form-field">
+            <label for="email">Correo electrónico <span>*</span></label>
+            <input id="email" name="email" type="email" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-field full">
+            <label for="asunto">Asunto <span>Opcional</span></label>
+            <input id="asunto" name="asunto" type="text" placeholder="¿Sobre qué quieres hablar?">
+          </div>
+          <div class="form-field full">
+            <label for="mensaje">Tu mensaje <span>*</span></label>
+            <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos tu idea o consulta..." required></textarea>
+          </div>
+          <div class="contact-footer">
+            <small>Tus datos se usarán para atender tu consulta.</small>
+            <button class="send-btn" type="submit">Enviar mensaje</button>
+          </div>
+          <div class="form-status" id="formStatus" role="status">Mensaje enviado. ¡Gracias por escribirnos!</div>
+        </form>
+      </section>
+    </div></main><footer><span>python.dev</span> — Aprende haciendo.</footer>
+    <script>
+      document.getElementById("contactForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const status = document.getElementById("formStatus");
+        status.classList.add("show");
+        this.reset();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Guía práctica de Python: desde los primeros pasos hasta el análisis y la visualización de datos."
+    />
+    <title>Guía completa de Python | python.dev</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #0a0e17;
+        --bg-soft: #111827;
+        --card: #151d2e;
+        --border: #1f2a3f;
+        --primary: #3776ab;
+        --accent: #ffd43b;
+        --accent-2: #4ade80;
+        --text: #e6edf7;
+        --muted: #8b98ab;
+        --mono: "Fira Code", "Courier New", monospace;
+        --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        line-height: 1.7;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid var(--border);
+        background: rgba(10, 14, 23, 0.94);
+        backdrop-filter: blur(12px);
+      }
+
+      .nav-inner {
+        max-width: 1240px;
+        min-height: 68px;
+        margin: 0 auto;
+        padding: 12px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .logo {
+        flex: 0 0 auto;
+        font-family: var(--mono);
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .logo .py {
+        color: var(--primary);
+      }
+
+      .logo .dot {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px 18px;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .nav-links a:hover,
+      .back-link:hover {
+        color: var(--accent);
+      }
+
+      .back-link {
+        flex: 0 0 auto;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .hero {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 68px 24px 48px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        padding: 5px 13px;
+        border: 1px solid rgba(74, 222, 128, 0.3);
+        border-radius: 30px;
+        background: rgba(74, 222, 128, 0.1);
+        color: var(--accent-2);
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      h1 {
+        max-width: 900px;
+        margin-bottom: 16px;
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        line-height: 1.08;
+        letter-spacing: -1.5px;
+      }
+
+      h1 span {
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .lead {
+        max-width: 780px;
+        color: var(--muted);
+        font-size: 1.12rem;
+      }
+
+      .hero-note {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .google-form-section {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px 48px;
+      }
+
+      .google-form-card {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: clamp(20px, 4vw, 36px);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background:
+          radial-gradient(ellipse at top right, rgba(55, 118, 171, 0.18), transparent 55%),
+          var(--card);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+      }
+
+      .google-form-card h2 {
+        margin-bottom: 8px;
+        font-size: clamp(1.7rem, 4vw, 2.4rem);
+      }
+
+      .google-form-intro,
+      .google-form-note {
+        color: var(--muted);
+      }
+
+      .google-form-note {
+        margin: 12px 0 18px;
+        font-size: 0.86rem;
+      }
+
+      .google-form-note a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .google-form-frame {
+        display: block;
+        width: 100%;
+        min-height: 900px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--card);
+        background: var(--card);
+      }
+
+      .layout {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px 80px;
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+
+      .toc {
+        position: sticky;
+        top: 92px;
+        max-height: calc(100vh - 110px);
+        overflow-y: auto;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--bg-soft);
+      }
+
+      .toc h2 {
+        margin-bottom: 12px;
+        color: var(--accent);
+        font-size: 1rem;
+      }
+
+      .toc ol {
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .toc li {
+        margin: 7px 0;
+      }
+
+      .toc a:hover {
+        color: var(--text);
+      }
+
+      .content {
+        min-width: 0;
+      }
+
+      .chapter {
+        scroll-margin-top: 88px;
+        margin-bottom: 22px;
+        padding: clamp(22px, 4vw, 34px);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: var(--card);
+      }
+
+      .chapter-label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--accent);
+        font: 0.8rem var(--mono);
+        letter-spacing: 0.04em;
+      }
+
+      h2 {
+        margin-bottom: 12px;
+        font-size: clamp(1.35rem, 3vw, 1.8rem);
+        line-height: 1.25;
+      }
+
+      h3 {
+        margin: 22px 0 8px;
+        font-size: 1.12rem;
+      }
+
+      p {
+        margin: 10px 0;
+      }
+
+      .muted,
+      .chapter-intro {
+        color: var(--muted);
+      }
+
+      ul,
+      ol {
+        margin: 10px 0 14px;
+        padding-left: 24px;
+      }
+
+      li {
+        margin: 4px 0;
+      }
+
+      code,
+      pre {
+        font-family: var(--mono);
+      }
+
+      :not(pre) > code {
+        padding: 1px 5px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        background: #0b1120;
+        color: var(--accent);
+        font-size: 0.9em;
+      }
+
+      pre {
+        overflow-x: auto;
+        margin: 14px 0;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #0b1120;
+        color: #dbe7f5;
+        font-size: 0.88rem;
+        line-height: 1.7;
+        tab-size: 4;
+      }
+
+      .kw {
+        color: #c792ea;
+      }
+
+      .str {
+        color: #a5d6a7;
+      }
+
+      .num {
+        color: #f0a55c;
+      }
+
+      .comment {
+        color: #6f8096;
+      }
+
+      .callout {
+        margin: 16px 0;
+        padding: 14px 17px;
+        border-left: 3px solid var(--accent);
+        border-radius: 7px;
+        background: rgba(255, 212, 59, 0.07);
+      }
+
+      .callout strong {
+        color: var(--accent);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        margin: 14px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #10192a;
+        color: var(--accent);
+      }
+
+      details {
+        margin-top: 14px;
+        padding: 12px 15px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: #101827;
+      }
+
+      summary {
+        color: var(--accent);
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      footer {
+        padding: 32px 24px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        text-align: center;
+        font-size: 0.88rem;
+      }
+
+      footer a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      @media (max-width: 850px) {
+        .nav-inner {
+          align-items: flex-start;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .toc {
+          position: static;
+          max-height: none;
+        }
+
+        .toc ol {
+          columns: 2;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .hero {
+          padding-top: 42px;
+        }
+
+        .google-form-section {
+          padding-right: 16px;
+          padding-left: 16px;
+        }
+
+        .google-form-frame {
+          min-height: 1000px;
+        }
+
+        .toc ol {
+          columns: 1;
+        }
+
+        pre {
+          font-size: 0.8rem;
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-inner">
+        <a class="logo" href="index.html">
+          <span class="py">python</span><span class="dot">.dev</span>
+        </a>
+        <div class="nav-links" aria-label="Navegación de la guía">
+          <a href="#inicio">Inicio</a>
+          <a href="#datos">Datos</a>
+          <a href="#control">Flujo</a>
+          <a href="#colecciones">Colecciones</a>
+          <a href="#funciones">Funciones</a>
+          <a href="#archivos">Archivos</a>
+          <a href="#objetos">POO</a>
+          <a href="#datos-cientificos">Datos</a>
+          <a href="#formulario">Formulario</a>
+        </div>
+        <a class="back-link" href="index.html">← Inicio</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+      <div class="badge">Manual práctico · Desde cero</div>
+      <h1>Guía completa de <span>Python</span></h1>
+      <p class="lead">
+        Un recorrido desde la sintaxis básica hasta archivos, programación
+        orientada a objetos y análisis de datos. Lee los capítulos en orden,
+        ejecuta cada ejemplo y modifica el código para comprobar qué ocurre.
+      </p>
+      <p class="hero-note">
+        Los ejemplos están escritos para Python 3. Instala Python desde
+        <a
+          href="https://www.python.org/downloads/"
+          target="_blank"
+          rel="noreferrer"
+          >python.org</a
+        >
+        y ejecútalos en un archivo terminado en <code>.py</code> o en un entorno
+        interactivo.
+      </p>
+    </header>
+
+    <section class="google-form-section" id="formulario" aria-labelledby="feedback-title">
+      <div class="google-form-card">
+        <h2 id="feedback-title">¿Te fue útil esta guía?</h2>
+        <p class="google-form-intro">
+          Cuéntanos qué te pareció o qué tema te gustaría ver después.
+        </p>
+        <iframe
+          class="google-form-frame"
+          src="https://docs.google.com/forms/d/e/1FAIpQLSdhKjV-Edc85qE-w-RDfAQySSfsDpbn_s3gdTee9kItRZc4DA/viewform?usp=header&amp;embedded=true"
+          title="Formulario de comentarios de Google"
+          loading="lazy"
+        ></iframe>
+        <p class="google-form-note">
+          Google Forms recopila y entrega las respuestas al propietario del
+          formulario.
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdhKjV-Edc85qE-w-RDfAQySSfsDpbn_s3gdTee9kItRZc4DA/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Abrir en una pestaña aparte</a
+          >.
+        </p>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="toc" aria-label="Índice de contenidos">
+        <h2>Contenido</h2>
+        <ol>
+          <li><a href="#primeros-pasos">Primeros pasos</a></li>
+          <li><a href="#datos">Tipos y variables</a></li>
+          <li><a href="#entrada-salida">Entrada y salida</a></li>
+          <li><a href="#control">Condicionales y bucles</a></li>
+          <li><a href="#colecciones">Colecciones</a></li>
+          <li><a href="#funciones">Funciones</a></li>
+          <li><a href="#funcional">Estilo funcional</a></li>
+          <li><a href="#comprensiones">Comprensiones</a></li>
+          <li><a href="#archivos">Archivos y errores</a></li>
+          <li><a href="#objetos">Clases y objetos</a></li>
+          <li><a href="#modulos">Módulos y paquetes</a></li>
+          <li><a href="#fechas">Fechas y horas</a></li>
+          <li><a href="#datos-cientificos">NumPy, pandas y gráficos</a></li>
+          <li><a href="#depuracion">Depuración y pruebas</a></li>
+          <li><a href="#ruta">Ruta de práctica</a></li>
+        </ol>
+      </aside>
+
+      <main class="content">
+        <section class="chapter" id="primeros-pasos">
+          <span class="chapter-label">00 / PRIMEROS PASOS</span>
+          <h2>Qué es Python y cómo ejecutar código</h2>
+          <p>
+            Python es un lenguaje de propósito general. Su sintaxis usa la
+            indentación para agrupar instrucciones, por lo que los espacios al
+            inicio de línea son parte de la estructura del programa.
+          </p>
+          <pre><code><span class="kw">print</span>(<span class="str">"Hola, mundo"</span>)</code></pre>
+          <p>
+            Guarda el ejemplo como <code>hola.py</code> y ejecútalo desde una
+            terminal con <code>python hola.py</code> (en algunos sistemas,
+            <code>python3 hola.py</code>). Mantén cuatro espacios por nivel de
+            indentación y no mezcles tabuladores con espacios.
+          </p>
+          <div class="callout">
+            <strong>Consejo:</strong> prueba las ideas en fragmentos pequeños.
+            Cuando algo no funcione, lee el mensaje de error desde el final y
+            comprueba la línea indicada.
+          </div>
+        </section>
+
+        <section class="chapter" id="datos">
+          <span class="chapter-label">01 / TIPOS Y VARIABLES</span>
+          <h2>Valores, variables y conversiones</h2>
+          <p>
+            Una asignación vincula un nombre con un valor. No hace falta
+            declarar previamente el tipo: el objeto determina qué operaciones
+            admite.
+          </p>
+          <pre><code>nombre = <span class="str">"Lucía"</span>       <span class="comment"># str: texto</span>
+edad = <span class="num">24</span>                <span class="comment"># int: entero</span>
+altura = <span class="num">1.68</span>            <span class="comment"># float: decimal</span>
+es_estudiante = <span class="kw">True</span>     <span class="comment"># bool: lógico</span>
+sin_valor = <span class="kw">None</span>          <span class="comment"># ausencia de valor</span></code></pre>
+          <h3>Operadores y expresiones</h3>
+          <p>
+            Los operadores aritméticos incluyen <code>+</code>, <code>-</code>,
+            <code>*</code>, <code>/</code>, división entera <code>//</code>,
+            resto <code>%</code> y potencia <code>**</code>. Compara con
+            <code>==</code>, <code>!=</code>, <code>&lt;</code>,
+            <code>&lt;=</code>, <code>&gt;</code> y <code>&gt;=</code>.
+          </p>
+          <pre><code>subtotal = <span class="num">19.50</span> * <span class="num">2</span>
+es_par = <span class="num">8</span> % <span class="num">2</span> == <span class="num">0</span>
+acceso = es_par <span class="kw">and</span> subtotal &gt; <span class="num">0</span></code></pre>
+          <h3>Conversión de tipos</h3>
+          <pre><code>cantidad = <span class="kw">int</span>(<span class="str">"12"</span>)
+precio = <span class="kw">float</span>(<span class="str">"4.25"</span>)
+etiqueta = <span class="kw">str</span>(cantidad)</code></pre>
+          <p>
+            Conversiones inválidas, como <code>int("doce")</code>, producen una
+            excepción. Valida o maneja la entrada cuando el dato provenga de una
+            persona o de otro sistema.
+          </p>
+        </section>
+
+        <section class="chapter" id="entrada-salida">
+          <span class="chapter-label">02 / ENTRADA Y SALIDA</span>
+          <h2>Interactuar con la terminal</h2>
+          <p>
+            <code>print()</code> muestra valores; <code>input()</code> lee una
+            línea y siempre devuelve texto. Las f-strings insertan expresiones
+            dentro de una cadena.
+          </p>
+          <pre><code>nombre = <span class="kw">input</span>(<span class="str">"¿Cómo te llamas? "</span>)
+edad = <span class="kw">int</span>(<span class="kw">input</span>(<span class="str">"¿Cuántos años tienes? "</span>))
+<span class="kw">print</span>(<span class="str">f"Hola, {nombre}. El próximo año tendrás {edad + 1}."</span>)</code></pre>
+          <p>
+            Separa varios valores con comas en <code>print()</code>, o configura
+            <code>sep</code> y <code>end</code> cuando necesites controlar el
+            separador y el final de línea.
+          </p>
+          <pre><code><span class="kw">print</span>(<span class="str">"rojo"</span>, <span class="str">"verde"</span>, <span class="str">"azul"</span>, sep=<span class="str">" | "</span>)</code></pre>
+        </section>
+
+        <section class="chapter" id="control">
+          <span class="chapter-label">03 / CONTROL DEL PROGRAMA</span>
+          <h2>Condicionales y bucles</h2>
+          <h3>Elegir con if, elif y else</h3>
+          <p>
+            La condición debe producir un valor lógico. Python considera falsos
+            valores como <code>0</code>, <code>""</code>, <code>[]</code> y
+            <code>None</code>; las colecciones no vacías se consideran
+            verdaderas.
+          </p>
+          <pre><code>temperatura = <span class="num">18</span>
+<span class="kw">if</span> temperatura &gt;= <span class="num">25</span>:
+    <span class="kw">print</span>(<span class="str">"Calor"</span>)
+<span class="kw">elif</span> temperatura &gt; <span class="num">15</span>:
+    <span class="kw">print</span>(<span class="str">"Templado"</span>)
+<span class="kw">else</span>:
+    <span class="kw">print</span>(<span class="str">"Frío"</span>)</code></pre>
+          <h3>Repetir con for y while</h3>
+          <p>
+            <code>for</code> recorre elementos de una colección o un rango.
+            <code>while</code> repite mientras su condición sea verdadera.
+            <code>break</code> termina el bucle y <code>continue</code> salta a
+            la siguiente vuelta.
+          </p>
+          <pre><code><span class="kw">for</span> numero <span class="kw">in</span> <span class="kw">range</span>(<span class="num">1</span>, <span class="num">6</span>):
+    <span class="kw">print</span>(numero)  <span class="comment"># 1, 2, 3, 4, 5</span>
+
+intentos = <span class="num">0</span>
+<span class="kw">while</span> intentos &lt; <span class="num">3</span>:
+    intentos += <span class="num">1</span></code></pre>
+          <div class="callout">
+            <strong>Evita bucles infinitos:</strong> asegúrate de que el estado
+            que controla un <code>while</code> pueda cambiar hasta que la
+            condición sea falsa.
+          </div>
+        </section>
+
+        <section class="chapter" id="colecciones">
+          <span class="chapter-label">04 / COLECCIONES</span>
+          <h2>Listas, tuplas, diccionarios y conjuntos</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Ordenado</th>
+                  <th>Modificable</th>
+                  <th>Uso habitual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Lista <code>list</code></td>
+                  <td>Sí</td>
+                  <td>Sí</td>
+                  <td>Secuencia que cambiará</td>
+                </tr>
+                <tr>
+                  <td>Tupla <code>tuple</code></td>
+                  <td>Sí</td>
+                  <td>No</td>
+                  <td>Grupo fijo de valores</td>
+                </tr>
+                <tr>
+                  <td>Diccionario <code>dict</code></td>
+                  <td>Inserción</td>
+                  <td>Sí</td>
+                  <td>Asociar claves con valores</td>
+                </tr>
+                <tr>
+                  <td>Conjunto <code>set</code></td>
+                  <td>No</td>
+                  <td>Sí</td>
+                  <td>Elementos únicos y operaciones de conjuntos</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Listas y tuplas</h3>
+          <pre><code>tareas = [<span class="str">"leer"</span>, <span class="str">"practicar"</span>]
+tareas.append(<span class="str">"repasar"</span>)
+primera = tareas[<span class="num">0</span>]
+ultimas = tareas[<span class="num">1</span>:]
+
+coordenada = (<span class="num">40.4</span>, <span class="num">-3.7</span>)
+latitud, longitud = coordenada</code></pre>
+          <p>
+            Los índices comienzan en cero; los negativos cuentan desde el final.
+            Una rebanada como <code>tareas[1:3]</code> toma desde el índice 1
+            hasta antes del 3.
+          </p>
+          <h3>Diccionarios y conjuntos</h3>
+          <pre><code>persona = {<span class="str">"nombre"</span>: <span class="str">"Noa"</span>, <span class="str">"edad"</span>: <span class="num">29</span>}
+persona[<span class="str">"ciudad"</span>] = <span class="str">"Lima"</span>
+edad = persona.get(<span class="str">"edad"</span>, <span class="num">0</span>)
+
+etiquetas = {<span class="str">"python"</span>, <span class="str">"datos"</span>, <span class="str">"python"</span>}
+etiquetas.add(<span class="str">"código"</span>)  <span class="comment"># no conserva duplicados</span></code></pre>
+          <p>
+            Para consultar una clave opcional, <code>dict.get()</code> permite
+            indicar un valor alternativo. Los conjuntos admiten unión con
+            <code>|</code>, intersección con <code>&amp;</code> y diferencia con
+            <code>-</code>.
+          </p>
+        </section>
+
+        <section class="chapter" id="funciones">
+          <span class="chapter-label">05 / FUNCIONES</span>
+          <h2>Divide el problema en funciones</h2>
+          <p>
+            Una función se define con <code>def</code>. Puede recibir
+            parámetros, ejecutar una tarea y devolver un resultado con
+            <code>return</code>. Si no hay <code>return</code>, el resultado es
+            <code>None</code>.
+          </p>
+          <pre><code><span class="kw">def</span> precio_con_impuesto(precio, tasa=<span class="num">0.18</span>):
+    <span class="kw">return</span> precio * (<span class="num">1</span> + tasa)
+
+total = precio_con_impuesto(<span class="num">100</span>)
+total_personalizado = precio_con_impuesto(<span class="num">100</span>, tasa=<span class="num">0.1</span>)</code></pre>
+          <p>
+            Usa nombres descriptivos, mantén cada función enfocada y prefiere
+            valores de retorno explícitos. Los parámetros con valores por
+            defecto deben aparecer después de los obligatorios.
+          </p>
+          <h3>Alcance de variables</h3>
+          <p>
+            Los nombres creados dentro de una función son locales a esa función.
+            Pasa los datos como argumentos y devuelve resultados en lugar de
+            depender de variables globales modificables.
+          </p>
+          <pre><code><span class="kw">def</span> sumar_puntos(actuales, extra):
+    total = actuales + extra
+    <span class="kw">return</span> total</code></pre>
+        </section>
+
+        <section class="chapter" id="funcional">
+          <span class="chapter-label">06 / HERRAMIENTAS FUNCIONALES</span>
+          <h2>Funciones como valores</h2>
+          <p>
+            Python permite guardar una función en una variable o pasarla a otra
+            función. Una expresión <code>lambda</code> sirve para definir una
+            función breve, normalmente para una operación sencilla.
+          </p>
+          <pre><code>productos = [(<span class="str">"té"</span>, <span class="num">4</span>), (<span class="str">"café"</span>, <span class="num">7</span>)]
+ordenados = <span class="kw">sorted</span>(productos, key=<span class="kw">lambda</span> producto: producto[<span class="num">1</span>])
+<span class="kw">print</span>(ordenados)</code></pre>
+          <p>
+            <code>map()</code> transforma elementos y <code>filter()</code>
+            conserva los que cumplen una condición; para muchos casos, una
+            comprensión es más legible.
+          </p>
+          <pre><code>numeros = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>]
+dobles = <span class="kw">list</span>(<span class="kw">map</span>(<span class="kw">lambda</span> n: n * <span class="num">2</span>, numeros))
+pares = <span class="kw">list</span>(<span class="kw">filter</span>(<span class="kw">lambda</span> n: n % <span class="num">2</span> == <span class="num">0</span>, numeros))</code></pre>
+        </section>
+
+        <section class="chapter" id="comprensiones">
+          <span class="chapter-label">07 / COMPRENSIÓN DE COLECCIONES</span>
+          <h2>Construye colecciones expresivamente</h2>
+          <p>
+            Una comprensión describe la transformación y el recorrido en un solo
+            lugar. También puede incluir un filtro.
+          </p>
+          <pre><code>cuadrados_pares = [n ** <span class="num">2</span> <span class="kw">for</span> n <span class="kw">in</span> <span class="kw">range</span>(<span class="num">10</span>) <span class="kw">if</span> n % <span class="num">2</span> == <span class="num">0</span>]
+longitudes = {palabra: <span class="kw">len</span>(palabra) <span class="kw">for</span> palabra <span class="kw">in</span> [<span class="str">"sol"</span>, <span class="str">"luna"</span>]}
+unicos = {letra.lower() <span class="kw">for</span> letra <span class="kw">in</span> <span class="str">"Python"</span>}</code></pre>
+          <div class="callout">
+            <strong>Legibilidad primero:</strong> si la comprensión necesita
+            varias condiciones o bucles anidados difíciles de entender, usa un
+            bucle normal.
+          </div>
+        </section>
+
+        <section class="chapter" id="archivos">
+          <span class="chapter-label">08 / ARCHIVOS Y EXCEPCIONES</span>
+          <h2>Guardar datos y responder a errores</h2>
+          <h3>Leer y escribir archivos</h3>
+          <p>
+            <code>with</code> cierra el archivo incluso si ocurre un error. El
+            modo <code>"r"</code> lee, <code>"w"</code> reemplaza el contenido y
+            <code>"a"</code> agrega al final.
+          </p>
+          <pre><code><span class="kw">with</span> <span class="kw">open</span>(<span class="str">"notas.txt"</span>, <span class="str">"w"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> archivo:
+    archivo.write(<span class="str">"Practicar Python\n"</span>)
+
+<span class="kw">with</span> <span class="kw">open</span>(<span class="str">"notas.txt"</span>, encoding=<span class="str">"utf-8"</span>) <span class="kw">as</span> archivo:
+    contenido = archivo.read()</code></pre>
+          <h3>Capturar excepciones con intención</h3>
+          <pre><code>texto = <span class="str">"42"</span>
+<span class="kw">try</span>:
+    numero = <span class="kw">int</span>(texto)
+<span class="kw">except</span> ValueError <span class="kw">as</span> error:
+    <span class="kw">print</span>(<span class="str">f"No es un entero válido: {error}"</span>)
+<span class="kw">else</span>:
+    <span class="kw">print</span>(numero)
+<span class="kw">finally</span>:
+    <span class="kw">print</span>(<span class="str">"Fin del intento"</span>)</code></pre>
+          <p>
+            Captura tipos concretos de excepción y ofrece una respuesta útil.
+            Evita ocultar errores con un <code>except:</code> vacío.
+          </p>
+        </section>
+
+        <section class="chapter" id="objetos">
+          <span class="chapter-label"
+            >09 / PROGRAMACIÓN ORIENTADA A OBJETOS</span
+          >
+          <h2>Modela conceptos con clases</h2>
+          <p>
+            Una clase reúne estado (atributos) y operaciones (métodos). El
+            método
+            <code>__init__</code> inicializa cada instancia; <code>self</code>
+            representa el objeto actual.
+          </p>
+          <pre><code><span class="kw">class</span> Cuenta:
+    <span class="kw">def</span> __init__(self, titular, saldo=<span class="num">0</span>):
+        self.titular = titular
+        self.saldo = saldo
+
+    <span class="kw">def</span> depositar(self, cantidad):
+        <span class="kw">if</span> cantidad &lt;= <span class="num">0</span>:
+            <span class="kw">raise</span> ValueError(<span class="str">"La cantidad debe ser positiva"</span>)
+        self.saldo += cantidad
+
+cuenta = Cuenta(<span class="str">"Sam"</span>)
+cuenta.depositar(<span class="num">25</span>)</code></pre>
+          <h3>Herencia y composición</h3>
+          <p>
+            La herencia especializa una clase base. Úsala cuando exista una
+            relación clara de “es un”. Si un objeto simplemente necesita usar
+            otro, la composición (guardar una instancia como atributo) suele
+            mantener el diseño más flexible.
+          </p>
+          <pre><code><span class="kw">class</span> CuentaAhorro(Cuenta):
+    <span class="kw">def</span> aplicar_interes(self, tasa):
+        self.saldo *= (<span class="num">1</span> + tasa)</code></pre>
+        </section>
+
+        <section class="chapter" id="modulos">
+          <span class="chapter-label">10 / MÓDULOS</span>
+          <h2>Organiza el código en archivos reutilizables</h2>
+          <p>
+            Cada archivo <code>.py</code> puede funcionar como módulo. Importa
+            solo lo que necesitas y protege el punto de entrada para poder
+            importar funciones sin ejecutar el programa principal.
+          </p>
+          <pre><code><span class="kw">import</span> math
+<span class="kw">from</span> pathlib <span class="kw">import</span> Path
+
+raiz = math.sqrt(<span class="num">81</span>)
+ruta = Path(<span class="str">"datos"</span>) / <span class="str">"entrada.txt"</span>
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    <span class="kw">print</span>(raiz, ruta)</code></pre>
+          <p>
+            La biblioteca estándar incluye módulos como <code>math</code>,
+            <code>random</code>, <code>json</code>, <code>pathlib</code> y
+            <code>statistics</code>. Para paquetes de terceros, crea un entorno
+            virtual y administra dependencias con <code>pip</code>.
+          </p>
+          <pre><code>python -m venv .venv
+python -m pip install nombre-paquete</code></pre>
+        </section>
+
+        <section class="chapter" id="fechas">
+          <span class="chapter-label">11 / FECHAS Y HORAS</span>
+          <h2>Trabaja con fechas usando datetime</h2>
+          <p>
+            <code>date</code> representa una fecha, <code>time</code> una hora y
+            <code>datetime</code> ambas. <code>timedelta</code> expresa una
+            duración.
+          </p>
+          <pre><code><span class="kw">from</span> datetime <span class="kw">import</span> date, datetime, timedelta
+
+hoy = date.today()
+proxima_semana = hoy + timedelta(days=<span class="num">7</span>)
+ahora = datetime.now()
+<span class="kw">print</span>(ahora.strftime(<span class="str">"%Y-%m-%d %H:%M"</span>))</code></pre>
+          <p>
+            Al comparar horas de diferentes zonas, utiliza fechas con zona
+            horaria explícita; una hora “naive” no identifica por sí sola el
+            huso horario.
+          </p>
+        </section>
+
+        <section class="chapter" id="datos-cientificos">
+          <span class="chapter-label">12 / CÁLCULO Y VISUALIZACIÓN</span>
+          <h2>NumPy, pandas y Matplotlib</h2>
+          <p>
+            Estas bibliotecas se instalan por separado. NumPy facilita cálculos
+            vectorizados; pandas organiza datos tabulares; Matplotlib genera
+            gráficos.
+          </p>
+          <pre><code><span class="comment"># Instalación en el entorno virtual</span>
+python -m pip install numpy pandas matplotlib</code></pre>
+          <h3>Arreglos con NumPy</h3>
+          <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+mediciones = np.array([<span class="num">10</span>, <span class="num">12</span>, <span class="num">14</span>])
+centradas = mediciones - mediciones.mean()
+<span class="kw">print</span>(centradas)</code></pre>
+          <h3>Tablas con pandas</h3>
+          <pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+ventas = pd.DataFrame({
+    <span class="str">"producto"</span>: [<span class="str">"A"</span>, <span class="str">"B"</span>, <span class="str">"A"</span>],
+    <span class="str">"unidades"</span>: [<span class="num">3</span>, <span class="num">2</span>, <span class="num">5</span>]
+})
+resumen = ventas.groupby(<span class="str">"producto"</span>)[<span class="str">"unidades"</span>].sum()</code></pre>
+          <h3>Gráficos con Matplotlib</h3>
+          <pre><code><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+plt.plot([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>], [<span class="num">3</span>, <span class="num">2</span>, <span class="num">5</span>], marker=<span class="str">"o"</span>)
+plt.xlabel(<span class="str">"Día"</span>)
+plt.ylabel(<span class="str">"Unidades"</span>)
+plt.title(<span class="str">"Ventas diarias"</span>)
+plt.show()</code></pre>
+          <div class="callout">
+            <strong>Flujo de análisis:</strong> carga los datos, revisa tipos y
+            valores ausentes, limpia, calcula resúmenes y comunica el resultado
+            con una tabla o una visualización.
+          </div>
+        </section>
+
+        <section class="chapter" id="depuracion">
+          <span class="chapter-label">13 / DEPURACIÓN Y PRUEBAS</span>
+          <h2>Encuentra errores y verifica resultados</h2>
+          <p>
+            Un error puede ser sintáctico (el código no se puede interpretar),
+            una excepción durante la ejecución o un fallo lógico (el programa
+            termina, pero da un resultado incorrecto).
+          </p>
+          <ul>
+            <li>Lee el tipo de error y la última línea del traceback.</li>
+            <li>Comprueba el valor y el tipo de las variables relevantes.</li>
+            <li>
+              Reduce el caso a la entrada más pequeña que reproduce el fallo.
+            </li>
+            <li>
+              Usa un depurador para avanzar paso a paso cuando sea necesario.
+            </li>
+          </ul>
+          <p>
+            Una prueba pequeña deja documentado el comportamiento esperado. Por
+            ejemplo, el módulo incluido <code>unittest</code> permite escribir
+            verificaciones sin instalar herramientas adicionales.
+          </p>
+          <pre><code><span class="kw">import</span> unittest
+
+<span class="kw">def</span> duplicar(numero):
+    <span class="kw">return</span> numero * <span class="num">2</span>
+
+<span class="kw">class</span> TestDuplicar(unittest.TestCase):
+    <span class="kw">def</span> test_numero_positivo(self):
+        self.assertEqual(duplicar(<span class="num">4</span>), <span class="num">8</span>)
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    unittest.main()</code></pre>
+        </section>
+
+        <section class="chapter" id="ruta">
+          <span class="chapter-label">14 / SIGUIENTES PASOS</span>
+          <h2>Una ruta para convertir teoría en práctica</h2>
+          <ol>
+            <li>Reescribe los ejemplos sin copiarlos y explica cada línea.</li>
+            <li>
+              Construye un conversor de unidades usando funciones y
+              condicionales.
+            </li>
+            <li>
+              Registra gastos en un archivo y resume los datos con diccionarios.
+            </li>
+            <li>Modela una pequeña biblioteca con clases y pruebas.</li>
+            <li>
+              Analiza un conjunto de datos con pandas y presenta un gráfico.
+            </li>
+          </ol>
+          <p>
+            Para cada proyecto, empieza con una versión mínima, separa el código
+            en funciones, valida entradas, escribe pruebas y documenta cómo
+            ejecutarlo. La práctica deliberada importa más que memorizar la
+            sintaxis.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <p><a href="index.html">Volver a python.dev</a></p>
+    </footer>
+  </body>
+</html>

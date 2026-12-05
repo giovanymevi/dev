@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyectos de Python | python.dev</title>
+    <style>
+      *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}:root{--bg:#0a0e17;--card:#151d2e;--border:#1f2a3f;--primary:#3776ab;--accent:#ffd43b;--accent-2:#4ade80;--text:#e6edf7;--muted:#8b98ab;--mono:"Fira Code","Courier New",monospace;--font:"Segoe UI",system-ui,-apple-system,sans-serif}
+      html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.65;overflow-x:hidden}a{color:inherit;text-decoration:none}nav{position:fixed;inset:0 0 auto 0;z-index:100;background:rgba(10,14,23,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+      .nav-inner{max-width:1180px;height:68px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:1.3rem;font-weight:700}.logo .py{color:var(--primary)}.logo .dot{color:var(--accent)}.nav-links{display:flex;gap:24px;color:var(--muted)}.nav-links a:hover{color:var(--accent)}.back-link{color:var(--accent);font-weight:700}
+      .hero{max-width:1180px;margin:auto;padding:150px 24px 70px}.badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:6px 14px;border:1px solid rgba(74,222,128,.3);border-radius:30px;background:rgba(74,222,128,.1);color:var(--accent-2);font-size:.82rem;font-weight:700}.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-2)}
+      h1{max-width:900px;margin-bottom:18px;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.08;letter-spacing:-1.5px}h1 span{background:linear-gradient(90deg,var(--primary),var(--accent));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}.lead{max-width:720px;color:var(--muted);font-size:1.12rem}
+      main{max-width:1180px;margin:auto;padding:20px 24px 100px}.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.lesson{scroll-margin-top:90px;padding:28px;border:1px solid var(--border);border-radius:16px;background:var(--card)}.lesson-wide{grid-column:1/-1}.lesson-number{display:inline-block;margin-bottom:12px;color:var(--accent);font-family:var(--mono);font-size:.82rem}h2{margin-bottom:10px;font-size:1.45rem}.lesson p{margin-bottom:16px;color:var(--muted)}
+      pre{overflow-x:auto;margin:16px 0;padding:18px;border:1px solid var(--border);border-radius:12px;background:#0b1120;color:#dbe7f5;font:.9rem/1.7 var(--mono)}code{font-family:var(--mono)}.kw{color:#c792ea}.str{color:#a5d6a7}.num{color:#f0a55c}.comment{color:#6f8096}.tip{padding:14px 16px;border-left:3px solid var(--accent);border-radius:6px;background:rgba(255,212,59,.07)}
+      .exercise{margin-top:36px;padding:30px;border:1px solid rgba(55,118,171,.5);border-radius:16px;background:linear-gradient(135deg,rgba(55,118,171,.12),rgba(21,29,46,.9))}.exercise h2{color:var(--accent)}.btn{margin-top:8px;padding:10px 22px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--accent),#f7b500);color:#0a0e17;cursor:pointer;font:700 .95rem var(--font)}.solution{display:none;margin-top:16px}.solution.show{display:block}footer{padding:30px 20px;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:.9rem}footer span{color:var(--accent);font-family:var(--mono)}
+      @media(max-width:760px){.nav-links{display:none}.hero{padding-top:120px}.lesson-grid{grid-template-columns:1fr}.lesson-wide{grid-column:auto}}
+    </style>
+  </head>
+  <body>
+    <nav><div class="nav-inner"><a class="logo" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4" fill="#3776ab"/><circle cx="16" cy="16" r="4" fill="#ffd43b"/></svg><span><span class="py">python</span><span class="dot">.dev</span></span></a><div class="nav-links"><a href="#apis">APIs</a><a href="#scraping">Scraping</a><a href="#pandas">Pandas</a><a href="#tests">Tests</a></div><a class="back-link" href="index.html">← Inicio</a></div></nav>
+    <header class="hero"><div class="badge">Fase 04 · Proyectos</div><h1><span>Proyectos</span> reales</h1><p class="lead">Conecta APIs, extrae información web, analiza datos con pandas y verifica tu código con tests.</p></header>
+    <main><div class="lesson-grid">
+      <article class="lesson" id="apis"><span class="lesson-number">01 / APIs</span><h2>Consume una API</h2><p>Una API permite obtener datos remotos mediante peticiones HTTP.</p><pre><code><span class="kw">import</span> requests
+
+respuesta = requests.get(<span class="str">"https://api.example.com/datos"</span>)
+<span class="kw">if</span> respuesta.status_code == <span class="num">200</span>:
+    datos = respuesta.json()
+    <span class="kw">print</span>(datos)</code></pre><div class="tip">Siempre verifica el estado de la respuesta y maneja posibles errores.</div></article>
+      <article class="lesson" id="scraping"><span class="lesson-number">02 / SCRAPING</span><h2>Extrae contenido web</h2><p>El scraping obtiene datos de páginas HTML; respeta permisos, robots y términos del sitio.</p><pre><code><span class="kw">import</span> requests
+<span class="kw">from</span> bs4 <span class="kw">import</span> BeautifulSoup
+
+html = requests.get(<span class="str">"https://example.com"</span>).text
+soup = BeautifulSoup(html, <span class="str">"html.parser"</span>)
+<span class="kw">print</span>(soup.title.text)</code></pre></article>
+      <article class="lesson" id="pandas"><span class="lesson-number">03 / PANDAS</span><h2>Analiza datos tabulares</h2><p>Pandas organiza datos en DataFrames para filtrarlos y calcular estadísticas.</p><pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+ventas = pd.DataFrame({
+    <span class="str">"producto"</span>: [<span class="str">"A"</span>, <span class="str">"B"</span>, <span class="str">"A"</span>],
+    <span class="str">"total"</span>: [<span class="num">120</span>, <span class="num">80</span>, <span class="num">150</span>]
+})
+<span class="kw">print</span>(ventas.groupby(<span class="str">"producto"</span>).total.sum())</code></pre></article>
+      <article class="lesson" id="tests"><span class="lesson-number">04 / TESTS</span><h2>Verifica con pytest</h2><p>Las pruebas automatizadas confirman que una función sigue produciendo el resultado esperado.</p><pre><code><span class="kw">def</span> sumar(a, b):
+    <span class="kw">return</span> a + b
+
+<span class="comment"># test_operaciones.py</span>
+<span class="kw">def</span> test_sumar():
+    <span class="kw">assert</span> sumar(<span class="num">2</span>, <span class="num">3</span>) == <span class="num">5</span></code></pre><div class="tip">Ejecuta el archivo con <code>pytest</code> desde la terminal.</div></article>
+      <section class="exercise lesson-wide"><h2>Proyecto práctico: analizador de ventas</h2><p>Crea una función que reciba una lista de totales y devuelva el promedio. Después añade una prueba con pytest.</p><pre><code><span class="kw">def</span> promedio(totales):
+    <span class="comment"># completa</span>
+    <span class="kw">pass</span>
+
+<span class="comment"># test_ventas.py</span>
+<span class="kw">def</span> test_promedio():
+    <span class="kw">assert</span> promedio([<span class="num">100</span>, <span class="num">150</span>, <span class="num">50</span>]) == <span class="num">100</span></code></pre><button class="btn" onclick="toggleSolution(this)">Ver solución</button><div class="solution"><pre><code><span class="kw">def</span> promedio(totales):
+    <span class="kw">if</span> <span class="kw">not</span> totales:
+        <span class="kw">return</span> <span class="num">0</span>
+    <span class="kw">return</span> <span class="kw">sum</span>(totales) / <span class="kw">len</span>(totales)
+
+<span class="kw">def</span> test_promedio():
+    <span class="kw">assert</span> promedio([<span class="num">100</span>, <span class="num">150</span>, <span class="num">50</span>]) == <span class="num">100</span></code></pre></div></section>
+    </div></main><footer><span>python.dev</span> — Aprende haciendo.</footer>
+    <script>function toggleSolution(button){const solution=button.nextElementSibling;const open=solution.classList.toggle("show");button.textContent=open?"Ocultar solución":"Ver solución"}</script>
+  </body>
+</html>
